@@ -1,0 +1,50 @@
+{
+  "customers": {
+    "summary": {
+      "total_customers": 142,
+      "total_user_balance_held_usd": 8504000,
+      "active_wallet_users": 89,
+      "global_currency_reach": 12
+    },
+    "growth_pulse": {
+      "busiest_month": "November",
+      "insight_text": "Your platform was buzzing in November with peak sign-ups.",
+      "newest_member": {
+        "name": "TechStart Inc.",
+        "joined": "2025-12-18T14:30:00Z"
+      }
+    },
+    "demographics": {
+      "top_email_domains": [
+        "gmail.com",
+        "outlook.com",
+        "protonmail.com"
+      ],
+      "insight_text": "You have a strong consumer base."
+    },
+    "superlatives": {
+      "the_og": {
+        "name": "Alice V.",
+        "joined": "2024-01-15T09:00:00Z",
+        "title": "The Founding Member",
+        "insight_text": "They've been with you since the beginning."
+      },
+      "the_whale": {
+        "name": "Global Corp Ltd",
+        "balance_usd": 4500000,
+        "title": "The Diamond Hands",
+        "insight_text": "The customer holding the most value in their wallet."
+      },
+      "the_explorer": {
+        "name": "Nomad Ventures",
+        "currencies_held": 5,
+        "title": "The Global Citizen",
+        "insight_text": "Ready to spend in 5 different currencies."
+      }
+    },
+    "wallet_health": {
+      "zero_balance_rate": 0.37,
+      "insight_text": "Users trust your platform to store value."
+    }
+  }
+}

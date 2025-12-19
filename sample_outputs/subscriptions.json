@@ -1,0 +1,55 @@
+{
+  "subscriptions": {
+    "summary": {
+      "total_subscriptions": 1320,
+      "active_subscriptions": 940,
+      "churned_subscriptions": 380,
+      "trial_adoption_rate": 0.41,
+      "on_demand_rate": 0.18
+    },
+
+    "hero_subscription": {
+      "product_id": "prod_team_plan",
+      "active_subscriptions": 312,
+      "insight_text": "Your most loved recurring product this year."
+    },
+
+    "lifecycle_insights": {
+      "average_subscription_age_days": 214,
+      "cancelling_next_cycle": 96,
+      "cancel_intent_rate": 0.07
+    },
+
+    "revenue_signals": {
+      "estimated_mrr_units": 8423000,
+      "estimated_arr_units": 101076000,
+      "insight_text": "Your subscriptions built predictable revenue momentum."
+    },
+
+    "cadence_leaderboard": {
+      "most_common_billing_interval": "Month",
+      "interval_distribution": {
+        "Month": 1014,
+        "Year": 306
+      }
+    },
+
+    "global_footprint": {
+      "top_country": "US",
+      "countries_reached": 36,
+      "top_currency": "USD",
+      "currencies_used": 9,
+      "insight_text": "Your subscriptions crossed borders and currencies."
+    },
+
+    "health_check": {
+      "status_breakdown": {
+        "active": 940,
+        "cancelled": 280,
+        "expired": 72,
+        "failed": 28
+      },
+      "churn_rate": 0.29
+    }
+  }
+}

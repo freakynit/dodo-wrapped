@@ -1,0 +1,60 @@
+{
+  "discountsAndLicenses": {
+    "summary": {
+      "discounts_created": 18,
+      "total_discount_redemptions": 3421,
+      "license_keys_issued": 912,
+      "avg_license_activations": 2.37
+    },
+
+    "discounts": {
+      "hero_discount": {
+        "discount_id": "disc_black_friday_24",
+        "code": "BF2024",
+        "times_used": 1240,
+        "insight_text": "Your most irresistible offer of the year."
+      },
+
+      "generosity_award": {
+        "discount_id": "disc_mega_50",
+        "percentage": 50,
+        "insight_text": "This discount showed maximum generosity."
+      },
+
+      "product_focus": {
+        "most_discounted_product": "prod_team_plan",
+        "insight_text": "One product clearly attracted the most incentives."
+      },
+
+      "lifecycle_health": {
+        "never_expiring_discounts": 6,
+        "insight_text": "6 discounts stayed active without an expiry date."
+      }
+    },
+
+    "licenses": {
+      "status_breakdown": {
+        "active": 684,
+        "expired": 198,
+        "disabled": 30
+      },
+
+      "power_license": {
+        "license_key_id": "lic_9XkP2",
+        "activations": 14,
+        "insight_text": "This license worked the hardest this year."
+      },
+
+      "customer_spotlight": {
+        "customer_id": "cus_A91Xpq",
+        "licenses_owned": 22,
+        "insight_text": "Your most committed licensed customer."
+      },
+
+      "subscription_alignment": {
+        "subscription_linked_licenses": 603,
+        "insight_text": "A strong signal of recurring revenue through licensed subscriptions."
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "refunds": {
+    "summary": {
+      "total_refund_attempts": 145,
+      "successful_refunds": 130,
+      "failed_refunds": 10,
+      "success_rate": 0.90,
+      "insight_text": "You attempted 145 refunds, but the system saved you from 10 of them."
+    },
+    "financial_impact": {
+      "total_volume_refunded": 542000,
+      "primary_currency": "USD",
+      "currencies_affected": 3,
+      "insight_text": "Most of your reversals happened in USD."
+    },
+    "negotiation_style": {
+      "partial_refunds": 45,
+      "full_refunds": 85,
+      "compromise_rate": 0.35,
+      "insight_text": "You tend to go all-in with full refunds."
+    },
+    "reason_leaderboard": {
+      "top_reason": "duplicate",
+      "frequency": 42,
+      "distribution": {
+        "duplicate": 42,
+        "requested_by_customer": 30,
+        "fraudulent": 15,
+        "no_reason_provided": 43,
+        "subscription_canceled": 15
+      },
+      "insight_text": "\"duplicate\" was the main culprit this year."
+    },
+    "temporal_trends": {
+      "peak_refund_month": "Dec",
+      "peak_refund_day": "Monday",
+      "insight_text": "Watch out for Mondays! That's when your customers tend to ask for their money back."
+    },
+    "health_check": {
+      "status_breakdown": {
+        "succeeded": 130,
+        "failed": 10,
+        "pending": 5
+      },
+      "pending_review_queue": 5
+    }
+  }
+}

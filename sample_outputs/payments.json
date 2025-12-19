@@ -1,0 +1,40 @@
+{
+  "payments": {
+    "velocity": {
+      "total_transactions": 15420,
+      "successful_payments": 14980,
+      "success_rate_percentage": 97,
+      "total_volume_processed_raw": 450250000,
+      "dominant_currency": "USD",
+      "insight_text": "You processed 14980 successful payments, mostly in USD."
+    },
+    "financial_health": {
+      "average_order_value": 30056,
+      "refund_rate_percentage": 0.02,
+      "dispute_free_rate_percentage": 99.95,
+      "insight_text": "You maintained a strong dispute-free rate of 99.9%."
+    },
+    "payment_pop_culture": {
+      "favorite_method": "card",
+      "method_diversity": 4,
+      "digital_product_share": 85,
+      "insight_text": "Your customers love paying with card."
+    },
+    "temporal_insights": {
+      "golden_hour": "2PM",
+      "golden_hour_volume": 1250,
+      "insight_text": "Your store lights up around 2PM. That's your prime time."
+    },
+    "global_reach": {
+      "top_country": "US",
+      "total_countries_served": 12,
+      "international_share": 35
+    },
+    "hall_of_fame": {
+      "top_shopper_id": "cust_12345abcde",
+      "top_shopper_volume": 550000,
+      "shopper_loyalty_count": 24,
+      "insight_text": "A special shoutout to Jane Doe, your MVP customer of the year."
+    }
+  }
+}

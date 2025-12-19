@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodo Payments Wrapped 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        dodo: {
+                            dark: '#0a0a0a',
+                            card: '#121212',
+                            accent: '#FF0055', // Neon Pink
+                            secondary: '#00E5FF', // Cyan
+                            purple: '#7000FF'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #FF0055, #00E5FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-dodo-accent selection:text-white">
+
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-opacity duration-500">
+        <div class="relative w-24 h-24 mb-4">
+            <div class="absolute top-0 -left-4 w-32 h-32 bg-dodo-purple rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            <div class="absolute top-0 -right-4 w-32 h-32 bg-dodo-secondary rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-10 w-32 h-32 bg-dodo-accent rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+        <h2 class="text-3xl font-black tracking-tighter animate-pulse">WRAPPING 2025</h2>
+        <p class="text-gray-500 mt-2 font-mono text-sm">Crunching your millions...</p>
+    </div>
+
+    <div id="error-screen" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-black p-8 text-center">
+        <h1 class="text-6xl font-black text-red-500 mb-4">OOPS.</h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-lg">We couldn't fetch your Wrapped data. The server might be down or the Dodos are sleeping.</p>
+        <div id="error-msg" class="font-mono text-red-400 bg-red-900/20 p-4 rounded-lg text-sm"></div>
+        <button onclick="location.reload()" class="mt-8 px-8 py-3 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform">Try Again</button>
+    </div>
+
+    <main id="app" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <section class="min-h-screen flex flex-col justify-center items-center relative overflow-hidden px-4">
+            <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-dodo-purple/30 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-dodo-accent/20 rounded-full blur-[120px]"></div>
+
+            <div class="z-10 text-center">
+                <p class="text-dodo-secondary font-mono tracking-[0.2em] mb-4 reveal">DODO PAYMENTS</p>
+                <h1 class="text-7xl md:text-9xl font-black leading-tight mb-2 tracking-tighter reveal delay-100">
+                    2025<br><span class="gradient-text">WRAPPED</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 mt-6 max-w-2xl mx-auto reveal delay-200" id="hero-subtitle">
+                    It's been a wild year. Let's look at the numbers.
+                </p>
+                <div class="mt-12 animate-bounce">
+                    <svg class="w-8 h-8 mx-auto text-white opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 py-24">
+            <h2 class="text-5xl font-black mb-12 text-white reveal">THE <span class="text-dodo-secondary">VELOCITY</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="col-span-1 md:col-span-2 glass-card rounded-3xl p-8 relative overflow-hidden group reveal">
+                    <div class="absolute right-0 top-0 p-32 bg-dodo-secondary/10 rounded-full blur-3xl group-hover:bg-dodo-secondary/20 transition duration-500"></div>
+                    <p class="text-gray-400 font-mono text-sm uppercase mb-2">Total Volume Processed</p>
+                    <h3 class="text-5xl md:text-7xl font-bold tracking-tight text-white" id="stat-volume">$0</h3>
+                    <p class="mt-4 text-dodo-secondary font-medium text-lg" id="stat-payments-insight">Processing at light speed.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between reveal delay-100">
+                    <div>
+                        <p class="text-gray-400 font-mono text-sm uppercase">Successful Payments</p>
+                        <h3 class="text-5xl font-bold text-white mt-2" id="stat-transactions">0</h3>
+                    </div>
+                    <div class="w-full bg-gray-800 h-2 rounded-full mt-6 overflow-hidden">
+                        <div id="stat-success-bar" class="h-full bg-green-400 w-0 transition-all duration-1000"></div>
+                    </div>
+                    <p class="text-xs text-green-400 mt-2 text-right"><span id="stat-success-rate">0</span>% Success Rate</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 reveal delay-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-full flex items-center justify-center text-yellow-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold">Golden Hour</h4>
+                    </div>
+                    <p class="text-4xl font-black" id="stat-golden-hour">--</p>
+                    <p class="text-sm text-gray-400 mt-2" id="stat-golden-desc">Your store catches fire at this time.</p>
+                </div>
+
+                <div class="col-span-1 md:col-span-2 glass-card rounded-3xl p-8 reveal delay-300 border-l-4 border-dodo-accent">
+                    <div class="flex flex-col md:flex-row justify-between items-end">
+                        <div>
+                            <p class="text-gray-400 font-mono text-sm uppercase">Dispute Free Rate</p>
+                            <h3 class="text-6xl font-black text-white mt-2" id="stat-dispute-rate">0%</h3>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-right">
+                            <p class="text-2xl font-bold text-white" id="stat-aov">$0</p>
+                            <p class="text-gray-500 text-sm">Avg. Order Value</p>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-gray-300 italic" id="stat-health-insight">"Solid financial health."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white text-black py-24 transform -skew-y-2 origin-top-left my-12">
+            <div class="transform skew-y-2 max-w-7xl mx-auto px-4">
+                <h2 class="text-5xl font-black mb-12 reveal">YOUR <span class="text-dodo-accent">DNA</span></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <div class="inline-block bg-black text-white px-4 py-1 rounded-full text-sm font-mono mb-4">BUSINESS PERSONALITY</div>
+                        <h3 class="text-7xl md:text-8xl font-black leading-none mb-6" id="stat-personality">THE ARCHITECT</h3>
+                        <p class="text-2xl font-bold text-gray-800" id="stat-personality-insight">You built an empire.</p>
+                        
+                        <div class="mt-12 grid grid-cols-2 gap-8">
+                            <div>
+                                <p class="text-sm font-bold uppercase text-gray-500">Total Products</p>
+                                <p class="text-5xl font-black" id="stat-total-products">0</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold uppercase text-gray-500">Top Category</p>
+                                <p class="text-5xl font-black text-dodo-accent" id="stat-top-category">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card bg-gray-100 border-gray-200 rounded-3xl p-8 reveal delay-200">
+                        <div class="flex justify-between items-center mb-8">
+                            <h4 class="font-bold text-xl">Pricing Strategy</h4>
+                            <span class="text-xs bg-gray-200 px-2 py-1 rounded">USD</span>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-16 bg-black rounded"></div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase">Highest Ticket</p>
+                                    <p class="font-bold text-lg leading-tight" id="stat-high-ticket-name">--</p>
+                                    <p class="text-2xl font-black" id="stat-high-ticket-price">$0</p>
+                                </div>
+                            </div>
+                            <div class="w-full h-px bg-gray-300"></div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-8 bg-gray-400 rounded"></div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase">Lowest Ticket</p>
+                                    <p class="font-bold text-lg leading-tight" id="stat-low-ticket-name">--</p>
+                                    <p class="text-xl font-bold text-gray-600" id="stat-low-ticket-price">$0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 py-24">
+            <div class="text-center mb-16 reveal">
+                <p class="text-dodo-purple font-bold tracking-widest mb-2">RECURRING REVENUE</p>
+                <h2 class="text-6xl md:text-8xl font-black">THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-dodo-purple to-pink-500">PULSE</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="col-span-1 md:col-span-3 glass-card bg-gradient-to-br from-dodo-card to-dodo-purple/20 rounded-3xl p-12 text-center reveal">
+                    <p class="text-gray-400 font-mono text-sm uppercase mb-4">Estimated Annual Run Rate (ARR)</p>
+                    <h3 class="text-6xl md:text-9xl font-black tracking-tighter" id="stat-arr">$0</h3>
+                    <p class="text-xl text-dodo-secondary mt-4" id="stat-sub-insight">Momentum looks good.</p>
+                </div>
+
+                <div class="col-span-1 md:col-span-2 glass-card rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 reveal delay-100">
+                    <div class="w-24 h-24 bg-pink-500 rounded-2xl flex items-center justify-center text-4xl font-black shadow-[0_0_30px_rgba(236,72,153,0.5)] rotate-3">
+                        ★
+                    </div>
+                    <div>
+                        <p class="text-pink-400 font-bold uppercase text-sm mb-1">Fan Favorite Product</p>
+                        <h4 class="text-3xl font-bold text-white mb-2" id="stat-hero-sub">--</h4>
+                        <p class="text-gray-400"><span class="text-white font-bold" id="stat-hero-count">0</span> Active Subscribers</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 reveal delay-200">
+                    <p class="text-gray-400 font-mono text-sm uppercase mb-2">Health Check</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-5xl font-bold text-white" id="stat-active-subs">0</span>
+                        <span class="text-gray-500 mb-2">Active</span>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                         <span class="px-3 py-1 bg-red-500/10 text-red-400 rounded-full text-xs font-bold" id="stat-churn">Churn: 0%</span>
+                         <span class="px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-xs font-bold" id="stat-ltv">Avg Age: 0 days</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 py-24 mb-24">
+            <h2 class="text-5xl font-black mb-12 text-right reveal">THE <span class="text-green-400">COMMUNITY</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="col-span-1 md:col-span-2 glass-card rounded-3xl p-8 border border-yellow-500/30 bg-gradient-to-b from-yellow-500/5 to-transparent reveal">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="inline-block px-3 py-1 bg-yellow-500 text-black font-bold text-xs rounded mb-4">THE DIAMOND HANDS</div>
+                            <h3 class="text-3xl font-bold text-white" id="stat-whale-name">--</h3>
+                            <p class="text-yellow-500 font-mono mt-1" id="stat-whale-title">Top Holder</p>
+                        </div>
+                        <div class="text-5xl">👑</div>
+                    </div>
+                    <div class="mt-8">
+                        <p class="text-sm text-gray-400 uppercase">Balance Held</p>
+                        <p class="text-4xl font-bold text-white" id="stat-whale-balance">$0</p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 text-center flex flex-col justify-center reveal delay-100">
+                    <p class="text-6xl font-black text-white mb-2" id="stat-total-customers">0</p>
+                    <p class="text-gray-400 uppercase text-sm tracking-widest">Total Customers</p>
+                </div>
+
+                 <div class="glass-card rounded-3xl p-8 bg-dodo-accent/10 border-dodo-accent/30 reveal delay-200">
+                    <p class="text-dodo-accent font-bold uppercase text-xs mb-2">Most Used Code</p>
+                    <h3 class="text-3xl font-black text-white" id="stat-discount-code">--</h3>
+                    <p class="text-sm text-gray-300 mt-2">Used <span id="stat-discount-count" class="font-bold text-white">0</span> times</p>
+                    <div class="mt-4 pt-4 border-t border-white/10">
+                        <p class="text-xs text-gray-400">Generosity Award: <span id="stat-generosity" class="text-white">0% off</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 glass-card rounded-xl p-4 overflow-hidden reveal">
+                <div class="flex items-center gap-4 text-gray-400 text-sm font-mono marquee-container">
+                    <span class="text-red-400 font-bold">REFUNDS:</span>
+                    <span id="stat-refund-text">Loading refund data...</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-24 text-center border-t border-gray-900">
+            <h2 class="text-4xl md:text-6xl font-black text-white mb-8">READY FOR 2026?</h2>
+            <p class="text-gray-500 mb-8">Generated by Dodo Payments Wrapped</p>
+            <a href="#" class="inline-block bg-white text-black font-bold px-8 py-4 rounded-full text-lg hover:bg-gray-200 transition-colors">Share Report</a>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Animation Logic ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        function initAnimations() {
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function countUp(id, endValue, prefix = "", suffix = "") {
+            const el = document.getElementById(id);
+            if (!el) return;
+            // Basic logic: if non-numeric, just set text
+            if (isNaN(endValue)) {
+                el.innerText = endValue;
+                return;
+            }
+
+            let startValue = 0;
+            let duration = 2000;
+            let stepTime = Math.abs(Math.floor(duration / (endValue / 10))); 
+            // Cap steps for big numbers
+            if (endValue > 1000) stepTime = 20;
+            
+            // Format number
+            const formatter = new Intl.NumberFormat('en-US');
+
+            let timer = setInterval(() => {
+                startValue += Math.ceil(endValue / 100);
+                if (startValue >= endValue) {
+                    startValue = endValue;
+                    clearInterval(timer);
+                }
+                el.innerText = `${prefix}${formatter.format(startValue)}${suffix}`;
+            }, 15);
+        }
+
+        // --- 2. Data Fetching & Rendering ---
+        async function fetchWrappedData() {
+            const loader = document.getElementById('loader');
+            const app = document.getElementById('app');
+            const errorScreen = document.getElementById('error-screen');
+
+            try {
+                const response = await fetch('/wrapped');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                renderData(data);
+                
+                // Transition
+                setTimeout(() => {
+                    loader.classList.add('opacity-0');
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        app.classList.remove('hidden');
+                        // Trigger reflow
+                        void app.offsetWidth;
+                        app.classList.remove('opacity-0');
+                        initAnimations();
+                    }, 500);
+                }, 1000); // Fake delay for drama
+
+            } catch (error) {
+                console.error("Fetch failed", error);
+                loader.style.display = 'none';
+                errorScreen.classList.remove('hidden');
+                document.getElementById('error-msg').innerText = error.message;
+            }
+        }
+
+        function renderData(data) {
+            // Helpers
+            const formatCurrency = (val, currency = 'USD') => {
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(val);
+            };
+
+            // --- PAYMENTS ---
+            if (data.payments) {
+                const p = data.payments;
+                // Volume
+                const rawVol = p.velocity.total_volume_processed_raw / 100; // Assuming cents
+                document.getElementById('stat-volume').innerText = formatCurrency(rawVol, p.velocity.dominant_currency);
+                document.getElementById('stat-payments-insight').innerText = p.velocity.insight_text;
+                
+                // Transactions
+                countUp('stat-transactions', p.velocity.successful_payments);
+                
+                // Success Rate
+                const successRate = p.velocity.success_rate_percentage;
+                countUp('stat-success-rate', successRate);
+                document.getElementById('stat-success-bar').style.width = `${successRate}%`;
+
+                // Golden Hour
+                document.getElementById('stat-golden-hour').innerText = p.temporal_insights.golden_hour;
+                document.getElementById('stat-golden-desc').innerText = p.temporal_insights.insight_text;
+
+                // Health
+                const disputeRate = p.financial_health.dispute_free_rate_percentage;
+                document.getElementById('stat-dispute-rate').innerText = `${disputeRate}%`;
+                const aov = p.financial_health.average_order_value / 100;
+                document.getElementById('stat-aov').innerText = formatCurrency(aov);
+                document.getElementById('stat-health-insight').innerText = `"${p.financial_health.insight_text}"`;
+            }
+
+            // --- PRODUCTS ---
+            if (data.products) {
+                const pr = data.products;
+                document.getElementById('stat-personality').innerText = pr.summary.business_personality.toUpperCase();
+                document.getElementById('stat-personality-insight').innerText = pr.summary.insight_text;
+                document.getElementById('stat-total-products').innerText = pr.summary.total_products;
+                document.getElementById('stat-top-category').innerText = pr.compliance_profile.dominant_tax_category.toUpperCase();
+                
+                // Pricing
+                const high = pr.pricing_strategy.highest_ticket_item;
+                const low = pr.pricing_strategy.lowest_ticket_item;
+                document.getElementById('stat-high-ticket-name').innerText = high.name;
+                document.getElementById('stat-high-ticket-price').innerText = formatCurrency(high.price / 100, high.currency);
+                document.getElementById('stat-low-ticket-name').innerText = low.name;
+                document.getElementById('stat-low-ticket-price').innerText = formatCurrency(low.price / 100, low.currency);
+            }
+
+            // --- SUBSCRIPTIONS ---
+            if (data.subscriptions) {
+                const s = data.subscriptions;
+                // ARR (Assuming units are cents)
+                const arr = s.revenue_signals.estimated_arr_units / 100; 
+                document.getElementById('stat-arr').innerText = formatCurrency(arr);
+                document.getElementById('stat-sub-insight').innerText = s.revenue_signals.insight_text;
+
+                // Hero
+                document.getElementById('stat-hero-sub').innerText = s.hero_subscription?.product_id ?? 'N/A'; // Using ID as name wasn't in sample
+                document.getElementById('stat-hero-count').innerText = s.hero_subscription?.active_subscriptions ?? 'N/A';
+
+                // Health
+                document.getElementById('stat-active-subs').innerText = s.summary.active_subscriptions;
+                document.getElementById('stat-churn').innerText = `Churn: ${(s.health_check?.churn_rate * 100).toFixed(1)}%`;
+                document.getElementById('stat-ltv').innerText = `Avg Age: ${s.lifecycle_insights?.average_subscription_age_days ?? 'N/A'} days`;    
+            }
+
+            // --- CUSTOMERS ---
+            if (data.customers) {
+                const c = data.customers;
+                // Whale
+                const whale = c.superlatives.the_whale;
+                document.getElementById('stat-whale-name').innerText = whale.name;
+                document.getElementById('stat-whale-title').innerText = whale.title;
+                document.getElementById('stat-whale-balance').innerText = formatCurrency(whale.balance_usd / 100); // Assuming cents
+
+                // Totals
+                document.getElementById('stat-total-customers').innerText = c.summary.total_customers;
+            }
+
+            // --- DISCOUNTS & REFUNDS ---
+            if (data.discountsAndLicenses) {
+                const d = data.discountsAndLicenses.discounts;
+                document.getElementById('stat-discount-code').innerText = d.hero_discount?.code ?? 'N/A';
+                document.getElementById('stat-discount-count').innerText = d.hero_discount?.times_used ?? 'N/A';
+                document.getElementById('stat-generosity').innerText = `${d.generosity_award?.percentage ?? 'N/A'}% OFF`;   
+            }
+
+            if (data.refunds) {
+                const r = data.refunds;
+                const text = `${r.summary?.insight_text ?? 'N/A'} — Top Reason: ${r.reason_leaderboard?.top_reason?.toUpperCase() ?? 'N/A'} — Watch out for ${r.temporal_trends?.peak_refund_day ?? 'N/A'}s!`;
+                document.getElementById('stat-refund-text').innerText = text;
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', fetchWrappedData);
+
+    </script>
+</body>
+</html>
+
+

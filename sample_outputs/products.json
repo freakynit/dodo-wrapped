@@ -1,0 +1,42 @@
+{
+  "products": {
+    "summary": {
+      "total_products": 42,
+      "business_personality": "The SaaS Architect",
+      "most_productive_month": "November",
+      "insight_text": "You built a 42-product empire, mostly in November."
+    },
+    "business_model_dna": {
+      "recurring_products": 35,
+      "one_time_products": 7,
+      "is_subscription_heavy": true,
+      "insight_text": "You bet big on recurring revenue this year."
+    },
+    "pricing_strategy": {
+      "highest_ticket_item": {
+        "name": "Enterprise Plan (Annual)",
+        "price": 499900,
+        "currency": "USD"
+      },
+      "lowest_ticket_item": {
+        "name": "Starter Add-on",
+        "price": 500,
+        "currency": "USD"
+      },
+      "pay_what_you_want_count": 3,
+      "discounted_products_count": 12,
+      "primary_currency": "USD",
+      "insight_text": "Your 'Enterprise Plan (Annual)' defined your premium tier."
+    },
+    "compliance_profile": {
+      "dominant_tax_category": "saas",
+      "category_distribution": {
+        "saas": 30,
+        "digital_products": 10,
+        "e_book": 2
+      },
+      "tax_inclusive_products": 5,
+      "insight_text": "You focused heavily on saas."
+    }
+  }
+}
